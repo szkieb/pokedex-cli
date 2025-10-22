@@ -16,11 +16,17 @@ func startRepl() {
 		if !scan {
 			break
 		}
-		userText := scanner.Text()
-		cleanedInput := cleanInput(userText)
-		if len(cleanedInput) == 0 {
-			break
+		userText := cleanInput(scanner.Text())
+
+		if command, ok := commands[userText[0]]; ok == true {
+
+			err := command.callback()
+			if err != nil {
+				fmt.Println(err)
+			}
+		} else {
+			fmt.Println("Unknown command")
 		}
-		fmt.Println("Your command was:", cleanedInput[0])
+
 	}
 }
