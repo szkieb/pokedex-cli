@@ -8,7 +8,7 @@ import (
 
 // REPL Read Eval Print Loop
 func startRepl() {
-	initializeCommands()
+	commands := initializeCommands()
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {

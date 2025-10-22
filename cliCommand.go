@@ -6,11 +6,9 @@ type cliCommand struct {
 	callback    func() error
 }
 
-var commands = map[string]cliCommand{}
-
 func initializeCommands() map[string]cliCommand {
 
-	commands = map[string]cliCommand{
+	return map[string]cliCommand{
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
