@@ -1,16 +1,12 @@
 package main
 
 import (
-	"errors"
+	"fmt"
 	"os"
-	"time"
 )
 
 func commandExit() error {
-	go func() {
-		time.Sleep(2 * time.Second)
-		os.Exit(0)
-	}()
-
-	return errors.New("Closing the Pokedex... Goodbye!")
+	fmt.Println("Closing the Pokedex... Goodbye!")
+	os.Exit(0)
+	return nil
 }
