@@ -2,17 +2,8 @@ package main
 
 import (
 	"fmt"
+	"szkieb/pokedex/internal/api"
 )
-
-type mapResponse struct {
-	Count    int     `json:"count"`
-	Next     *string `json:"next"`
-	Previous *string `json:"previous"`
-	Results  []struct {
-		Name string `json:"name"`
-		URL  string `json:"url"`
-	} `json:"results"`
-}
 
 func commandMap(config *config) error {
 	getUrl := "https://pokeapi.co/api/v2/location-area/"
@@ -20,7 +11,7 @@ func commandMap(config *config) error {
 		getUrl = config.next
 	}
 
-	mapResponse, err := getMap(getUrl)
+	mapResponse, err := api.GetMap(getUrl)
 	if err != nil {
 		return err
 	}

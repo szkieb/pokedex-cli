@@ -1,4 +1,4 @@
-package main
+package api
 
 import (
 	"encoding/json"
@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-func getMap(url string) (mapResponse, error) {
+func GetMap(url string) (mapResponse, error) {
 	res, err := http.Get(url)
 	if err != nil {
 		return mapResponse{}, errors.New("error getting map locations: " + err.Error())
