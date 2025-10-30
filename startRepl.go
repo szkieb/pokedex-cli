@@ -21,7 +21,7 @@ func startRepl() {
 
 		if command, ok := commands[userText[0]]; ok == true {
 
-			err := command.callback()
+			err := command.callback(command.config)
 			if err != nil {
 				fmt.Println(err)
 			}
