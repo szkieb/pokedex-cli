@@ -8,9 +8,9 @@ import (
 )
 
 type config struct {
-	client   api.Client
-	next     *string
-	previous *string
+	client      api.Client
+	nextURL     *string
+	previousURL *string
 }
 
 // REPL Read Eval Print Loop

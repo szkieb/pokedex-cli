@@ -7,8 +7,8 @@ import (
 
 func commandMapBack(config *config) error {
 	getUrl := "https://pokeapi.co/api/v2/location-area/"
-	if config.previous != nil {
-		getUrl = *config.previous
+	if config.previousURL != nil {
+		getUrl = *config.previousURL
 	}
 	mapResponse, err := api.GetMap(getUrl)
 	if err != nil {
@@ -19,9 +19,9 @@ func commandMapBack(config *config) error {
 		fmt.Println(mapResponse.Results[i].Name)
 	}
 
-	config.previous = mapResponse.Previous
+	config.previousURL = mapResponse.Previous
 
-	config.next = mapResponse.Next
+	config.nextURL = mapResponse.Next
 
 	return nil
 }
