@@ -7,10 +7,9 @@ import (
 
 func commandMap(config *config) error {
 	getUrl := "https://pokeapi.co/api/v2/location-area/"
-	if len(config.next) != 0 {
-		getUrl = config.next
+	if config.next != nil {
+		getUrl = *config.next
 	}
-
 	mapResponse, err := api.GetMap(getUrl)
 	if err != nil {
 		return err
@@ -19,16 +18,9 @@ func commandMap(config *config) error {
 	for i := range mapResponse.Results {
 		fmt.Println(mapResponse.Results[i].Name)
 	}
-	if mapResponse.Previous != nil {
-		config.previous = *mapResponse.Previous
-	} else {
-		config.previous = ""
-	}
-	if mapResponse.Next != nil {
-		config.next = *mapResponse.Next
-	} else {
-		config.previous = ""
-	}
+
+	config.previous = mapResponse.Previous
+	config.next = mapResponse.Next
 
 	return nil
 }

@@ -8,16 +8,16 @@ type cliCommand struct {
 }
 
 type config struct {
-	next     string
-	previous string
+	next     *string
+	previous *string
 }
 
 func initializeCommands() map[string]cliCommand {
 	config := config{
 		// url
-		next: "",
+		next: nil,
 		// url
-		previous: "",
+		previous: nil,
 	}
 
 	return map[string]cliCommand{
