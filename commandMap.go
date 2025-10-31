@@ -2,15 +2,12 @@ package main
 
 import (
 	"fmt"
-	"szkieb/pokedex/internal/api"
 )
 
 func commandMap(config *config) error {
-	getUrl := "https://pokeapi.co/api/v2/location-area/"
-	if config.nextURL != nil {
-		getUrl = *config.nextURL
-	}
-	mapResponse, err := api.GetMap(getUrl)
+
+	mapResponse, err := config.client.GetMap(config.nextURL)
+
 	if err != nil {
 		return err
 	}
