@@ -4,10 +4,17 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"szkieb/pokedex/internal/api"
 )
 
+type config struct {
+	client   api.Client
+	next     *string
+	previous *string
+}
+
 // REPL Read Eval Print Loop
-func startRepl() {
+func startRepl(config *config) {
 	commands := initializeCommands()
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -21,7 +28,7 @@ func startRepl() {
 
 		if command, ok := commands[userText[0]]; ok == true {
 
-			err := command.callback(command.config)
+			err := command.callback(config)
 			if err != nil {
 				fmt.Println(err)
 			}
