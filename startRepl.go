@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+
 	"szkieb/pokedex/internal/api"
 )
 
