@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandMap(config *config) error {
+func commandMap(config *config, _ string) error {
 
 	mapResponse, err := config.client.GetMap(config.nextURL)
 

@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandMapBack(config *config) error {
+func commandMapBack(config *config, _ string) error {
 
 	mapResponse, err := config.client.GetMap(config.previousURL)
 

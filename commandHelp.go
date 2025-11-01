@@ -6,7 +6,7 @@ import (
 )
 
 // returns list of  commands
-func commandHelp(config *config) error {
+func commandHelp(config *config, _ string) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	for _, c := range initializeCommands() {
