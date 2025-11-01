@@ -5,15 +5,20 @@ import (
 )
 
 func (c *Cache) reapLoop(interval time.Duration) {
+	timer := time.NewTicker(interval)
 
-	for {
+	for t := range timer.C {
 
-		for i := range c.cacheMap {
-			if time.Since(c.cacheMap[i].createdAt) > interval {
-				c.mutex.Lock()
-				delete(c.cacheMap, i)
-				c.mutex.Unlock()
-			}
+		c.reap(t, interval)
+	}
+}
+
+func (c *Cache) reap(t time.Time, interval time.Duration) {
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+	for i := range c.cacheMap {
+		if c.cacheMap[i].createdAt.Before(t.Add(-interval)) {
+			delete(c.cacheMap, i)
 		}
 	}
 }
