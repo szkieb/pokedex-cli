@@ -28,8 +28,11 @@ func startRepl(config *config) {
 		userText := cleanInput(scanner.Text())
 
 		if command, ok := commands[userText[0]]; ok == true {
-
-			err := command.callback(config)
+			param := ""
+			if len(userText) >= 2 {
+				param = userText[1]
+			}
+			err := command.callback(config, param)
 			if err != nil {
 				fmt.Println(err)
 			}
