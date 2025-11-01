@@ -7,7 +7,7 @@ import (
 
 type Cache struct {
 	cacheMap map[string]cacheEntry
-	mutex    sync.Mutex
+	mutex    *sync.Mutex
 }
 
 type cacheEntry struct {
