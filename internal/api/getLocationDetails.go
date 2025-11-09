@@ -13,7 +13,7 @@ func (c *Client) GetLocationDetails(areaName string) (LocationDetailsResponse, e
 		return LocationDetailsResponse{}, errors.New("No location url provided. Get request aborted.")
 	}
 
-	getUrl := baseURL + areaName
+	getUrl := mapBaseURL + areaName
 
 	locationResponse := LocationDetailsResponse{}
 	if cachedlocationResponse, ok := c.cache.Get(areaName); ok == true {

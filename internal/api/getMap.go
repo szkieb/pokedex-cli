@@ -8,12 +8,10 @@ import (
 	"strconv"
 )
 
-const (
-	baseURL = "https://pokeapi.co/api/v2/location-area/"
-)
+const mapBaseURL = "https://pokeapi.co/api/v2/location-area/"
 
 func (c *Client) GetMap(url *string) (mapResponse, error) {
-	getURL := baseURL
+	getURL := mapBaseURL
 	if url != nil {
 		getURL = *url
 	}
