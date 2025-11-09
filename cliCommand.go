@@ -29,6 +29,11 @@ func initializeCommands() map[string]cliCommand {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
+		"inspect": {
+			name:        "inspect",
+			description: "Inspect a Pokemon",
+			callback:    commandInspect,
+		},
 		"map": {
 			name:        "map",
 			description: " Displays the names of 20 location areas in the Pokemon world.",
