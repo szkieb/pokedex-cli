@@ -12,6 +12,7 @@ type config struct {
 	client      api.Client
 	nextURL     *string
 	previousURL *string
+	pokedex     map[string]api.PokemonResponse
 }
 
 // REPL Read Eval Print Loop
