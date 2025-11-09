@@ -44,5 +44,10 @@ func initializeCommands() map[string]cliCommand {
 			description: " Displays the names of the 20 previous location areas in the Pokemon world.",
 			callback:    commandMapBack,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: " Displays the names of all caught Pokemon.",
+			callback:    commandPokedex,
+		},
 	}
 }
