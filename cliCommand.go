@@ -9,6 +9,11 @@ type cliCommand struct {
 func initializeCommands() map[string]cliCommand {
 
 	return map[string]cliCommand{
+		"catch": {
+			name:        "catch",
+			description: "Catch a Pokemon",
+			callback:    commandCatch,
+		},
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
